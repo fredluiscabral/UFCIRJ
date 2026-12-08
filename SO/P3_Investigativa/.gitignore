@@ -1,0 +1,19 @@
+# Executaveis gerados pelos Makefiles
+01_kernel_processos/01_processos
+01_kernel_processos/02_threads
+02_escalonamento/01_carga_cpu
+03_memoria_virtual/01_memoria
+03_memoria_virtual/02_simulador_paginas
+04_concorrencia/01_contador
+04_concorrencia/02_hangar
+05_deadlocks/01_duas_chaves
+05_deadlocks/02_banqueiro
+# Arquivos intermediarios de LaTeX
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# Registros de testes e editores
+*.swp
+*~

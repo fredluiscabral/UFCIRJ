@@ -1,0 +1,238 @@
+% UFCI/RJ — P3 Investigativa de Sistemas Operacionais
+% Compilar com: xelatex -interaction=nonstopmode atividade.tex
+\documentclass[11pt,a4paper]{article}
+\usepackage[brazil]{babel}
+\usepackage{fontspec}
+\setmainfont{DejaVu Serif}
+\setsansfont{Liberation Sans}
+\setmonofont[Scale=0.86]{DejaVu Sans Mono}
+\usepackage[a4paper,margin=1.85cm,headheight=33pt,headsep=12pt,footskip=20pt]{geometry}
+\usepackage{xcolor,graphicx,booktabs,tabularx,array,enumitem,amsmath,amssymb,microtype}
+\usepackage[most]{tcolorbox}
+\usepackage{fancyhdr,lastpage,titlesec,hyperref}
+\usepackage{listings}
+\definecolor{azul}{HTML}{17344C}
+\definecolor{verde}{HTML}{137E85}
+\definecolor{ocre}{HTML}{CD8A37}
+\definecolor{texto}{HTML}{253746}
+\definecolor{cinza}{HTML}{EAF0F3}
+\definecolor{fundo}{HTML}{F4F8F9}
+\hypersetup{colorlinks=true,linkcolor=azul,urlcolor=verde,pdfauthor={Prof. Frederico Luís Cabral},pdftitle={P3 Investigativa - Sistemas Operacionais - UFCI/RJ}}
+\color{texto}
+\linespread{1.12}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\includegraphics[height=0.85cm]{logo_ufcirj.png}}
+\fancyhead[R]{\sffamily\scriptsize\textbf{UFCI/RJ}\quad|\quad Sistemas Operacionais\\\scriptsize P3 Investigativa\quad\textcolor{verde}{\rule{0.5cm}{1pt}}}
+\fancyfoot[L]{\sffamily\scriptsize Prof. Frederico Luís Cabral}
+\fancyfoot[R]{\sffamily\scriptsize Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\footrulewidth}{0pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{azul}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{14pt}{7pt}
+\titleformat{\subsection}{\normalsize\sffamily\bfseries\color{verde}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\setlist[enumerate]{leftmargin=*,itemsep=5pt,topsep=5pt}
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\lstdefinestyle{terminal}{language=bash,basicstyle=\ttfamily\normalsize,keywordstyle=\color{verde},backgroundcolor=\color{fundo},frame=single,rulecolor=\color{cinza},breaklines=true,columns=fullflexible,keepspaces=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=7pt,showstringspaces=false}
+\lstset{style=terminal}
+\newtcolorbox{chamada}[1][]{enhanced,breakable,colback=fundo,colframe=verde,boxrule=0.7pt,arc=1.5mm,left=9pt,right=9pt,top=7pt,bottom=7pt,#1}
+\newtcolorbox{incidente}[1][]{enhanced,breakable,colback=azul!4,colframe=azul,boxrule=0.9pt,arc=1.4mm,left=10pt,right=10pt,top=8pt,bottom=8pt,#1}
+\newcommand{\topico}[2]{\vspace{3pt}{\sffamily\bfseries\color{verde}#1}\hspace{5pt}{\sffamily\small #2}\par}
+\newcommand{\pergunta}[1]{\item #1}
+\newcommand{\missao}[3]{\clearpage\section*{\textcolor{ocre}{MISSÃO #1}\quad #2}\begin{incidente}\sffamily\bfseries INCIDENTE REGISTRADO\\[4pt]\normalfont\rmfamily #3\end{incidente}}
+\begin{document}
+\thispagestyle{fancy}
+\vspace*{0.18cm}
+{\sffamily\bfseries\color{verde}\Large ATIVIDADE AVALIATIVA SUBSTITUTIVA — P3}\par\vspace{5pt}
+{\sffamily\bfseries\color{azul}\fontsize{24}{28}\selectfont O mistério do servidor\par de processamento científico}\par\vspace{7pt}
+{\sffamily\large Uma investigação experimental em Sistemas Operacionais}\par\vspace{9pt}
+\noindent{\color{ocre}\rule{\linewidth}{2pt}}\par\vspace{8pt}
+\begin{chamada}
+\textbf{Seu papel: investigador de incidentes.} O laboratório de processamento científico da UFCI/RJ recebeu cinco relatórios contraditórios. Seu trabalho é reproduzir o comportamento, levantar hipóteses, testar explicações e documentar evidências. \textbf{Uma definição correta sem experimento não resolve um incidente.}
+\end{chamada}
+\vspace{6pt}
+\noindent\begin{tabularx}{\linewidth}{@{}>{\bfseries\sffamily}l X@{}}
+Disciplina: & Sistemas Operacionais\\
+Docente: & Prof. Frederico Luís Cabral\\
+Instituição: & Universidade Federal de Ciência e Inovação do Rio de Janeiro — UFCI/RJ\\
+Formato: & Individual; cinco investigações; 100 pontos (nota de 0 a 10)\\
+Modalidade: & A P3 pode substituir a menor nota entre P1 e P2\\
+Entrega: & Relatório e registros experimentais. Prazo/canal definidos pelo professor.\\
+\end{tabularx}\par\vspace{9pt}
+\subsection*{O protocolo científico desta P3}
+Para \emph{cada} missão, você deverá deixar claro:
+\begin{enumerate}
+\item \textbf{Previsão:} o que espera que aconteça \emph{antes} de rodar o código, e por quê.
+\item \textbf{Experimento:} quais parâmetros mudou e quais manteve iguais.
+\item \textbf{Evidência:} saídas reais, medições e pelo menos duas condições comparáveis.
+\item \textbf{Explicação:} mecanismo do sistema operacional que pode justificar o fenômeno; distinga observação de inferência.
+\item \textbf{Contraprova:} \emph{um novo teste}, planejado por você, capaz de contrariar sua explicação.
+\end{enumerate}
+\begin{chamada}[colframe=ocre,colback=ocre!7]
+\textbf{Importante:} divergências entre computadores são oportunidades de análise, não automaticamente erros. Registre o ambiente. O projeto fornece códigos C e um \texttt{Makefile}; você deve investigar, não reconstruir todos os programas do zero. \textbf{Persistência e sistemas de arquivos não fazem parte desta P3.}
+\end{chamada}
+\section*{Preparação do laboratório}
+No terminal Linux, entre no diretório \texttt{SO/P3\_Investigativa/} e execute:
+\begin{lstlisting}
+gcc --version | head -n 1
+nproc
+make
+\end{lstlisting}
+
+\missao{01}{O laboratório de clones}{Um pesquisador inicia vários trabalhadores e afirma: ``Todos nascem do mesmo programa, portanto compartilham a mesma variável''. Outra pesquisadora executa trabalhadores diferentes e obtém um resultado incompatível com essa afirmação. Quem tem razão? Como você investigaria sem confiar apenas na aparência das mensagens?}
+\subsection*{Primeiras evidências}
+\begin{lstlisting}
+cd 01_kernel_processos
+make
+./01_processos 3 5
+./02_threads 3 5
+\end{lstlisting}
+\noindent Com os trabalhadores ainda ativos, observe a relação entre PID, PPID e tarefas. O arquivo \texttt{README.md} desta missão explica como utilizar \texttt{ps}; também há uma observação opcional com \texttt{strace}.
+\subsection*{Perguntas de investigação}
+\begin{enumerate}[label=\alph*)]
+\pergunta{O que você prevê para o valor da variável do processo principal quando cada filho modifica sua própria cópia? Compare a previsão com a saída.}
+\pergunta{Em quais aspectos processos e threads se parecem, e qual evidência obtida nos testes permite diferenciá-los?}
+\pergunta{Identifique operações do programa que dependem de serviços do kernel. Como você poderia observar ao menos uma delas?}
+\pergunta{Ter o mesmo número de endereço virtual (caso você acrescente impressões de endereços) prova que dois processos compartilham a mesma variável física? Justifique.}
+\pergunta{Crie um teste para contestar a ideia de que ``executar o mesmo código significa compartilhar o mesmo estado''. Execute-o e interprete.}
+\end{enumerate}
+\subsection*{Evidência obrigatória}
+Apresente uma tabela comparando ao menos \textbf{dois cenários com processos} e \textbf{dois com threads}, com identificação dos participantes e interpretação do estado observado. Descreva o papel da chamada de sistema e do isolamento de processos.
+\missao{02}{A fila invisível}{Um técnico afirma ter configurado um trabalho de ``2 segundos'', mas os usuários reclamam de esperas maiores. O técnico responde que ``o cronômetro está errado''. Você desconfia de outra explicação. Como desenhar um experimento que isole a disputa pelo processador?}
+\subsection*{Primeiras evidências}
+\begin{lstlisting}
+cd 02_escalonamento
+make
+./01_carga_cpu 2
+./01_carga_cpu 2 &
+./01_carga_cpu 2 &
+wait
+\end{lstlisting}
+\noindent O programa informa \textbf{tempo de CPU} e \textbf{tempo de relógio}. Para criar competição deliberada em um núcleo permitido ao usuário, consulte os comandos de \texttt{taskset} e \texttt{nice} no README desta missão.
+\subsection*{Perguntas de investigação}
+\begin{enumerate}[label=\alph*)]
+\pergunta{Quando o programa usa aproximadamente 2 segundos de CPU, ele deve necessariamente terminar após 2 segundos no relógio? Justifique com medições.}
+\pergunta{Desenhe um teste que compare uma execução isolada com duas execuções competindo \emph{pelo mesmo núcleo}. Qual informação precisou controlar?}
+\pergunta{Alterar a prioridade com \texttt{nice} determina exatamente qual processo terminará primeiro? O que sua evidência permite afirmar, e o que não permite?}
+\pergunta{Se duas execuções concorrentes terminarem quase ao mesmo tempo, isso prova que não houve escalonamento? Considere o número de CPUs disponíveis.}
+\pergunta{Invente uma variação para diferenciar competição pela CPU de interferência de outras tarefas do sistema. Execute-a.}
+\end{enumerate}
+\subsection*{Evidência obrigatória}
+Monte uma pequena tabela com \textbf{tempos de CPU e de relógio}, cenários de afinidade/concorrência e ao menos \textbf{três repetições} de um cenário. Discuta variabilidade e possíveis limites do ambiente.
+\missao{03}{Os megabytes desaparecidos}{O monitor do servidor registra um programa que solicitou dezenas de megabytes de memória, mas a RAM ocupada parece quase não mudar. Logo depois, o mesmo programa passa a ocupar muito mais memória. O administrador suspeita que o alocador esteja mentindo. Há outra hipótese?}
+\subsection*{Primeiras evidências — sistema real}
+\begin{lstlisting}
+cd 03_memoria_virtual
+make
+./01_memoria 16
+./01_memoria 32
+./01_memoria 64
+\end{lstlisting}
+\noindent Compare \texttt{VmSize}, \texttt{VmRSS} e contadores de faltas de página antes da reserva, depois dela e após acessar as páginas. Os números exatos dependem da máquina; o limite do programa é de \textbf{128 MiB}.
+\subsection*{Segunda pista — um simulador de substituição}
+\begin{lstlisting}
+./02_simulador_paginas fifo 3
+./02_simulador_paginas fifo 4
+./02_simulador_paginas lru 3
+./02_simulador_paginas lru 4
+\end{lstlisting}
+\noindent Um consultor sustenta: ``Dar mais quadros de página a um algoritmo sempre reduz ou mantém a quantidade de faltas''. \textbf{Você aceitaria essa afirmação sem investigar?}
+\subsection*{Perguntas de investigação}
+\begin{enumerate}[label=\alph*)]
+\pergunta{O que muda entre reservar memória e tocar cada página? Explique por que três medições do mesmo processo podem divergir.}
+\pergunta{Como distinguir \emph{endereço virtual}, \emph{página residente} e \emph{falta de página}? Toda falta implica acesso ao disco?}
+\pergunta{Os experimentos do simulador apoiam a afirmação do consultor? Mostre a evidência e reconstrua o comportamento de uma das políticas.}
+\pergunta{Elabore outra sequência de referências ou uma nova quantidade de quadros. O que sua escolha pretende testar?}
+\pergunta{Por que não seria correto concluir que o kernel Linux usa a política do simulador?}
+\end{enumerate}
+\subsection*{Evidência obrigatória}
+Uma tabela de \textbf{memória virtual vs. residente}, diferenças nos contadores de faltas de página e outra tabela comparando \textbf{FIFO/LRU} em diferentes números de quadros. Distinga dados reais de simulação.
+\missao{04}{O placar impossível}{Uma fábrica de robôs registra cada peça produzida. Com quatro equipes trabalhando em paralelo, o placar final às vezes mostra menos peças do que as equipes realmente fabricaram. O supervisor culpa o processador. Em um segundo setor, seis robôs disputam apenas duas vagas em um hangar. Que mecanismos explicam os dois incidentes?}
+\subsection*{Primeiras evidências}
+\begin{lstlisting}
+cd 04_concorrencia
+make
+./01_contador sem 1 500000
+./01_contador sem 4 500000
+./01_contador critical 4 500000
+./01_contador atomic 4 500000
+./01_contador reduction 4 500000
+\end{lstlisting}
+\noindent Execute o modo \texttt{sem} repetidas vezes. Ele contém uma \textbf{condição de corrida intencional} e possui comportamento indefinido: uma saída aparentemente correta não prova que o código esteja correto.
+\begin{lstlisting}
+./02_hangar 1 6
+./02_hangar 2 6
+./02_hangar 4 6
+\end{lstlisting}
+\subsection*{Perguntas de investigação}
+\begin{enumerate}[label=\alph*)]
+\pergunta{Por que uma operação aparentemente simples, como incrementar um contador, pode perder atualizações? Reconstrua uma sequência possível de execução.}
+\pergunta{Qual o valor esperado do placar? Em que circunstâncias o valor observado pode variar?}
+\pergunta{Compare \texttt{critical}, \texttt{atomic} e \texttt{reduction} quanto à correção e ao custo. Qual dos três escolheria para este contador? Sob quais condições sua escolha poderia mudar?}
+\pergunta{No hangar, qual mecanismo controla o número de entradas simultâneas? O que é protegido pela região crítica?}
+\pergunta{Crie um experimento que ilustre a diferença entre \emph{exclusão mútua} e \emph{limitação de concorrência}.}
+\end{enumerate}
+\subsection*{Evidência obrigatória}
+Tabela com resultados esperados/observados, \textbf{pelo menos três execuções} do contador não sincronizado e medições comparativas; registre a ocupação máxima do hangar em pelo menos três configurações.
+\missao{05}{O elevador que nunca chega}{Duas equipes necessitam de duas chaves, A e B, para terminar o serviço. Quando cada equipe pega primeiro uma chave diferente, o sistema pode ficar parado para sempre. O gestor propõe adicionar mais uma regra: ``Se houver recursos disponíveis, conceda qualquer pedido imediatamente''. Investigue as duas propostas.}
+\subsection*{Primeiras evidências — bloqueio controlado}
+\begin{lstlisting}
+cd 05_deadlocks
+make
+./01_duas_chaves ordem
+timeout 3s ./01_duas_chaves risco
+echo "codigo de saida=$?"
+\end{lstlisting}
+\begin{chamada}[colframe=ocre,colback=ocre!8]
+\textbf{Regra de segurança:} execute \texttt{risco} \textbf{somente com \texttt{timeout}}. O modo foi construído para bloquear propositalmente; o limite de tempo evita deixar a atividade travada. Uma expiração do tempo, isoladamente, \textbf{não é prova de deadlock}.
+\end{chamada}
+\subsection*{Segunda pista — algoritmo do banqueiro}
+\begin{lstlisting}
+./02_banqueiro 0 2
+./02_banqueiro 1 1
+./02_banqueiro 2 1
+\end{lstlisting}
+\noindent O simulador exibe recursos alocados, máximos e disponíveis. Compare o que acontece se o pedido de recursos for \emph{hipoteticamente} concedido.
+\subsection*{Perguntas de investigação}
+\begin{enumerate}[label=\alph*)]
+\pergunta{Produza uma linha do tempo das duas equipes no modo \texttt{risco}. Que dependências impedem o progresso?}
+\pergunta{Por que o modo \texttt{ordem} termina, apesar de continuar utilizando as duas chaves? Qual condição do deadlock foi alterada?}
+\pergunta{Por que o simples fato de um programa ficar silencioso por alguns segundos não basta para diagnosticar deadlock?}
+\pergunta{No banqueiro, por que um pedido pode ser adiado mesmo quando há recursos disponíveis? Diferencie \emph{estado inseguro} de \emph{deadlock atual}.}
+\pergunta{Crie e teste uma estratégia alternativa para reduzir o risco de deadlock, justificando o mecanismo.}
+\end{enumerate}
+\subsection*{Evidência obrigatória}
+Saídas dos dois modos, explicação da espera circular, comparação de \textbf{pelo menos dois pedidos} ao banqueiro e uma proposta testada de prevenção ou recuperação.
+\clearpage
+\section*{Como a investigação será avaliada}
+A P3 será pontuada por evidências e raciocínio, não pela reprodução de definições. Cada missão vale \textbf{20 pontos}. A pontuação total (0 a 100) corresponde à nota da P3 na escala de 0 a 10.
+\vspace{5pt}
+\begin{center}\renewcommand{\arraystretch}{1.4}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\sffamily\bfseries Critério em cada missão & \sffamily\bfseries Pontos\\\midrule
+Hipótese clara e planejamento de comparação justa & 4\\
+Execução reprodutível e evidências verificáveis & 4\\
+Interpretação técnica dos fenômenos e limites dos testes & 8\\
+Experimento adicional concebido e executado pelo aluno & 4\\\midrule
+\textbf{Total em cada missão} & \textbf{20}\\\bottomrule
+\end{tabularx}\end{center}
+\begin{chamada}
+\textbf{Dicas para um bom relatório:} inclua os comandos exatos; registre ambiente, parâmetros e repetições; use tabelas pequenas com saídas reais; separe observação de explicação; discuta um resultado inesperado. O arquivo \texttt{roteiro\_relatorio.md} contém um modelo de organização.
+\end{chamada}
+\subsection*{Três perguntas que serão valorizadas}
+\begin{enumerate}
+\item \emph{O que poderia acontecer de diferente se eu repetisse o experimento em outro computador?}
+\item \emph{Qual variável estou realmente alterando — e qual efeito alternativo pode explicar minha medição?}
+\item \emph{Que teste poderia demonstrar que minha hipótese está errada?}
+\end{enumerate}
+\subsection*{Regras de entrega}
+\begin{itemize}
+\item Atividade \textbf{individual}; o prazo e o canal de entrega serão comunicados pelo professor.
+\item Entregue relatório organizado com hipóteses, comandos, evidências, análise e contraprovas. Anexe apenas os fontes que tenha modificado.
+\item Identifique ferramentas e referências consultadas. Você pode buscar apoio para aprender, mas deve ser capaz de explicar os testes que afirma ter realizado.
+\item Não execute testes destrutivos, não desative proteções do sistema e não inclua informações sensíveis nas evidências.
+\end{itemize}
+\vfill
+\begin{center}\sffamily\bfseries\color{azul}O mais importante não é acertar a previsão.\\ É descobrir por que a realidade concordou — ou não — com ela.\end{center}
+\end{document}
