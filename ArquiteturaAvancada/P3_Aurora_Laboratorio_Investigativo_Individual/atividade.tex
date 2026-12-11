@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,microtype,geometry,graphicx,xcolor,amsmath,booktabs,tabularx,array}
+\usepackage{enumitem,fancyhdr,lastpage,hyperref,listings}
+\usepackage[most]{tcolorbox}
+\geometry{top=22mm,bottom=21mm,left=21mm,right=21mm}
+\definecolor{ufci}{HTML}{173F78}
+\definecolor{turquesa}{HTML}{4188A4}
+\definecolor{claro}{HTML}{EFF5FA}
+\definecolor{cinza}{HTML}{526071}
+\definecolor{linha}{HTML}{D8E4EE}
+\definecolor{alerta}{HTML}{FFFAEC}
+\hypersetup{colorlinks=true,urlcolor=ufci,linkcolor=ufci}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist[enumerate]{leftmargin=*,itemsep=4pt,topsep=4pt,label=\textbf{\alph*)}}
+\setlist[itemize]{leftmargin=14pt,itemsep=2pt,topsep=2pt}
+\newtcolorbox{caixa}[1][]{colback=claro,colframe=linha,boxrule=.55pt,arc=1.7mm,left=2.5mm,right=2.5mm,top=1.7mm,bottom=1.7mm,breakable,#1}
+\newtcolorbox{alert}[1][]{colback=alerta,colframe=linha,boxrule=.55pt,arc=1.7mm,left=2.5mm,right=2.5mm,top=1.7mm,bottom=1.7mm,breakable,#1}
+\lstdefinestyle{shell}{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{claro},frame=single,rulecolor=\color{linha},breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,aboveskip=4pt,belowskip=5pt}
+\lstset{style=shell}
+\newcommand{\mission}[3]{\clearpage\vspace*{-3mm}{\color{turquesa}\bfseries\large MISSÃO #1}\hfill\colorbox{claro}{\strut\textcolor{ufci}{\bfseries #3 pontos}}\par{\color{ufci}\LARGE\bfseries #2}\par\vspace{1mm}{\color{linha}\rule{\linewidth}{.8pt}}\par}
+\newcommand{\tarefa}[1]{{\bfseries\color{ufci}#1}}
+\newcommand{\evid}[1]{\begin{caixa}\textbf{Registro de evidências:} #1\end{caixa}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\textcolor{ufci}{\footnotesize\bfseries UFCI/RJ \enspace | \enspace Arquitetura Avançada de Computadores}}
+\fancyhead[R]{\textcolor{cinza}{\footnotesize P3 individual}}
+\fancyfoot[L]{\textcolor{cinza}{\scriptsize Operação Aurora \enspace | \enspace Laboratório investigativo}}
+\fancyfoot[R]{\textcolor{cinza}{\scriptsize\thepage/\pageref{LastPage}}}
+\renewcommand{\headrulewidth}{.45pt}\setlength{\headheight}{14pt}
+\begin{document}
+\thispagestyle{empty}
+\begin{minipage}[c]{.17\linewidth}\includegraphics[width=\linewidth]{logo_UFCIRJ.png}\end{minipage}\hfill
+\begin{minipage}[c]{.80\linewidth}{\color{ufci}\large\bfseries UNIVERSIDADE FEDERAL DE CIÊNCIA E INOVAÇÃO DO RIO DE JANEIRO}\par
+Bacharelado em Ciência da Computação\par\textcolor{cinza}{Arquitetura Avançada de Computadores — 2026.2}
+\end{minipage}
+\vspace{4mm}{\color{ufci}\rule{\linewidth}{1.2pt}}\par
+{\color{turquesa}\Large\bfseries P3 — LABORATÓRIO INVESTIGATIVO INDIVIDUAL}\par
+{\color{ufci}\Huge\bfseries OPERAÇÃO AURORA}\par
+{\large\bfseries Se os números não contam a história inteira, descubra o que falta.}\par
+\vspace{2mm}
+\begin{caixa}
+\textbf{Seu papel:} você é a pessoa responsável por investigar falhas de desempenho na Central Aurora, que processa dados meteorológicos e imagens. Os engenheiros fazem afirmações contraditórias: ``aumente a frequência'', ``use todos os núcleos'', ``a GPU é sempre melhor'', ``o compilador faz tudo''. Você precisa confrontá-las com \textbf{experimentos reais}.\\[2pt]
+Cada missão exige: \textbf{formular uma hipótese, executar código, mudar uma condição, registrar resultados e interpretar as evidências}. Não há uma única tabela de tempos correta: os resultados variam conforme o computador.
+\end{caixa}
+\vspace{2mm}
+\begin{tabularx}{\linewidth}{@{}>{\bfseries}p{28mm}X@{}}
+Formato & \textbf{Individual}. Relatório próprio, em PDF, com comandos, tabelas, análise e fontes.\\
+Pontuação & 100 pontos, normalizados para nota de 0,0 a 10,0.\\
+Computador & Ubuntu/Linux, GCC e Python 3. \textbf{Não precisa de GPU nem de SD-II}.\\
+Entrega & Data e canal serão informados pelo docente.\\
+Arquivos & Use os programas em \texttt{codigo/} e os CSV em \texttt{dados/}.\\
+\end{tabularx}
+\vspace{3mm}
+{\color{ufci}\large\bfseries Mapa das investigações}\par
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}Xr@{}}\toprule
+\textbf{Missão} & \textbf{Valor}\\\midrule
+1. O pipeline engasgou — RISC, hazards, forwarding e desvios & 15\\
+2. Quatro pistas paralelas — ILP, dependências e superescalar & 15\\
+3. Fantasmas da memória — caches, SMP, coerência e NUMA & 20\\
+4. O laboratório SIMD — vetorização e dependências & 15\\
+5. Muitos núcleos ou uma H100? — OpenMP, Amdahl e CUDA & 20\\
+6. Quatro ilhas de dados — processos, mensagens, MPI e Flynn & 15\\\midrule
+\textbf{Total} & \textbf{100}\\\bottomrule
+\end{tabularx}
+\vspace{2mm}
+\begin{alert}
+\textbf{Regras de integridade:} nunca invente medições; não copie respostas de colegas; identifique consultas e ferramentas utilizadas. Os trechos de saída de exemplo são \emph{evidência} somente quando obtidos na sua máquina. Não será premiada a máquina mais rápida, e sim a investigação mais consistente.
+\end{alert}
+
+\mission{0}{Preparação do laboratório}{0}
+\textbf{Antes de iniciar.} Descompacte o ZIP, entre na pasta de códigos e compile:
+\begin{lstlisting}
+cd P3_Aurora_Laboratorio_Investigativo_Individual/codigo
+make
+bash executar_basico.sh | tee primeira_execucao.txt
+\end{lstlisting}
+O comando acima faz um \textbf{teste rápido de todos os exemplos obrigatórios}. Para os ensaios das missões, execute os comandos específicos indicados nas páginas seguintes. O comando \texttt{make mpi} tenta compilar a extensão opcional se o MPI estiver instalado.
+\begin{caixa}
+\textbf{Identifique o ambiente antes de comparar tempos:}
+\begin{lstlisting}
+uname -m
+lscpu | grep -E 'Model name|CPU\(s\)|Thread|Socket'
+gcc --version | head -1
+python3 --version
+nproc
+\end{lstlisting}
+Inclua no relatório o modelo da CPU, o número de processadores lógicos, o sistema operacional, a versão do GCC e os comandos usados. Caso o computador tenha poucos núcleos, adapte as contagens de threads.
+\end{caixa}
+\textbf{Como investigar sem ``decorar'':}
+\begin{enumerate}
+\item \textbf{Previsão:} antes de rodar, diga qual versão será mais rápida e por quê.
+\item \textbf{Mudança:} altere um parâmetro por vez; registre o comando exato.
+\item \textbf{Observação:} anote saída e tempo; repita medições curtas.
+\item \textbf{Explicação:} compare hipótese e resultado, inclusive quando discordarem.
+\end{enumerate}
+\begin{alert}
+\textbf{Não compare máquinas diferentes como se as condições fossem idênticas.} Programas muito pequenos podem ser dominados pelo cronômetro, inicialização, cache ou escalonamento. Use tempos como evidências, não como ``verdades universais''.
+\end{alert}
+\textbf{Modelo de relatório:} o pacote contém \texttt{modelo/Modelo\_Relatorio.md}. Pode ser convertido em PDF ou utilizado apenas como roteiro. As respostas são abertas, mas devem estar apoiadas em dados e raciocínio.
+
+\mission{1}{O pipeline engasgou}{15}
+\textbf{Cena.} O computador de bordo executa uma sequência de instruções RISC-V. O chefe diz: ``São só cinco instruções; não há como perder tempo.'' Um segundo engenheiro suspeita de dependências. Para descobrir, você recebeu \texttt{01\_pipeline.py}: um \emph{modelo didático} de despacho em um pipeline IF/ID/EX/MEM/WB — \textbf{não} um simulador exato de uma CPU real.
+\tarefa{1. Faça uma aposta antes de rodar.} Se uma instrução independente for movida entre \texttt{lw} e a instrução que consome seu resultado, as bolhas devem aumentar, diminuir ou ficar iguais? Escreva a hipótese. \hfill\textbf{[2]}
+\begin{lstlisting}
+python3 01_pipeline.py --forwarding sim --reordenar nao
+python3 01_pipeline.py --forwarding sim --reordenar sim
+python3 01_pipeline.py --forwarding nao --reordenar nao
+python3 01_pipeline.py --forwarding sim --desvio sim
+\end{lstlisting}
+\tarefa{2. Monte um boletim do pipeline.} Registre \textbf{despachos, bolhas de dados e ciclos estimados} dos quatro cenários. Identifique qual mudança ajudou e uma que trouxe custo. \hfill\textbf{[5]}
+\begin{center}\small
+\begin{tabular}{@{}p{56mm}ccc@{}}\toprule
+\textbf{Configuração} & \textbf{Bolhas} & \textbf{Ciclos} & \textbf{Diferença}\\\midrule
+Forwarding, ordem original & & & \\
+Forwarding, ordem reorganizada & & & \\
+Sem forwarding & & & \\
+Desvio tomado (modelo) & & & \\\bottomrule
+\end{tabular}
+\end{center}
+\tarefa{3. Investigue a causa.} Mostre \emph{qual registrador} conecta o \texttt{lw} ao consumidor. Por que apenas trocar o processador por um ``CISC mais potente'' não garante que o problema desapareça? Relacione sua resposta às condições do modelo e ao significado de hazard. \hfill\textbf{[5]}
+\tarefa{4. Teste uma limitação do modelo.} Que hipótese embutida no simulador poderia mudar em um processador real (por exemplo, decisão de desvio, forwarding, memória)? Diga qual medição adicional seria necessária para comparar CPUs reais. \hfill\textbf{[3]}
+\evid{uma tabela com quatro execuções, pelo menos dois trechos de saída e uma explicação causal, não apenas o nome do hazard.}
+
+\mission{2}{Quatro pistas paralelas}{15}
+\textbf{Cena.} Uma equipe quer trocar o processador por um modelo com mais unidades funcionais. Um engenheiro argumenta: ``Quatro cadeias de cálculo sempre serão quatro vezes mais rápidas''. O código \texttt{02\_ilp.c} realiza a \textbf{mesma quantidade de atualizações aritméticas}, mas organiza as dependências de forma diferente.
+\tarefa{1. Compare e varie.} Execute as duas versões com duas cargas de trabalho. O programa exibe o tempo de uma cadeia longa e de quatro cadeias independentes. \hfill\textbf{[6]}
+\begin{lstlisting}
+./02_ilp 4000000
+./02_ilp 12000000
+\end{lstlisting}
+\begin{center}\small
+\begin{tabular}{@{}rccc@{}}\toprule
+\textbf{Passos} & \textbf{Cadeia longa (s)} & \textbf{4 cadeias (s)} & \textbf{Razão}\\\midrule
+4.000.000 & & & \\
+12.000.000 & & & \\\bottomrule
+\end{tabular}
+\end{center}
+\tarefa{2. Desmonte a causa.} Compare no fonte as dependências das duas versões. Por que quatro acumuladores podem expor ILP, mesmo executando o \emph{mesmo número} de atualizações? Que evidência de que existe paralelismo de instruções os tempos fornecem — e o que eles \emph{não provam}? \hfill\textbf{[5]}
+\tarefa{3. Abra a caixa-preta conceitual.} Suponha que o processador execute instruções fora de ordem. Explique por que renomeação de registradores e um ROB seriam úteis, mas \textbf{não} deveriam ser confundidos com remover dependências verdadeiras. Relacione sua explicação ao experimento. \hfill\textbf{[4]}
+\begin{alert}\textbf{Atenção:} as saídas numéricas das duas funções não precisam coincidir, pois a ordem e a estrutura da recorrência mudam. O teste isola a \emph{exposição de dependências}, não a igualdade do valor final nem a quantidade real de instruções emitidas por ciclo.\end{alert}
+\evid{dois comandos com parâmetros distintos, tabela de tempos, uma hipótese antes do teste e a discussão do que foi e do que não foi medido.}
+
+\mission{3}{Fantasmas da memória}{20}
+\textbf{Cena.} O resultado da previsão meteorológica está matematicamente correto, mas o tempo cresce de forma inesperada. Dois suspeitos: a ordem de acesso à matriz e a movimentação de linhas de cache entre núcleos.
+\tarefa{Experimento A — o labirinto row-major.} O programa \texttt{03\_localidade.c} soma \emph{os mesmos elementos} por linhas e por colunas. Preveja o percurso que tende a ser mais rápido e teste duas matrizes. \hfill\textbf{[7]}
+\begin{lstlisting}
+./03_localidade 1024
+./03_localidade 4096
+\end{lstlisting}
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}\toprule
+\textbf{N} & \textbf{Linhas (s)} & \textbf{Colunas (s)} & \textbf{Razão}\\\midrule
+1024 & & & \\
+4096 & & & \\\bottomrule
+\end{tabular}
+\end{center}
+\tarefa{Experimento B — os contadores invisíveis.} Em \texttt{04\_false\_sharing.c}, \emph{cada thread atualiza exclusivamente seu contador atômico}. A versão ``compacta'' guarda contadores próximos; a versão ``separada'' afasta os contadores em memória. Execute: \hfill\textbf{[7]}
+\begin{lstlisting}
+./04_false_sharing 1 1000000
+./04_false_sharing 2 1000000
+./04_false_sharing 4 1000000
+\end{lstlisting}
+Para cada caso, anote os dois tempos e a razão. O que muda quando aumentamos o número de threads, \textbf{mesmo sem uma data race}? Discuta uma possível explicação baseada em linhas de cache e coerência. Se seu computador tiver menos de quatro núcleos lógicos, teste até o limite disponível.
+\tarefa{Mapa da arquitetura.} Imagine que essa aplicação rode em dois soquetes Intel com 96 núcleos no total. Explique por que \textbf{SMP/memória compartilhada} não significa que todo acesso tenha a mesma latência, qual é o papel de \textbf{NUMA}, e como você verificaria a afinidade das threads antes de afirmar que achou a causa do problema. \hfill\textbf{[6]}
+\begin{alert}\textbf{Cuidado:} alinhamento de 64 bytes é uma hipótese comum para linhas de cache; os tempos podem variar com o hardware e a afinidade. Não trate diferenças pequenas como prova universal.\end{alert}
+\evid{duas tabelas próprias, confirmação de que as somas permanecem corretas e uma hipótese para o comportamento observado.}
+
+\mission{4}{O compilador tem superpoderes?}{15}
+\textbf{Cena.} O setor de sensores acha que basta ativar \texttt{-O3} para qualquer algoritmo ganhar paralelismo SIMD. Você recebeu o programa \texttt{05\_simd.c}, com um filtro de elementos independentes e uma soma prefixada que depende do resultado anterior.
+\tarefa{1. Duas compilações, mesmo código.} O Makefile cria um executável com autovetorização e outro sem ela. Rode os dois com os mesmos tamanhos: \hfill\textbf{[6]}
+\begin{lstlisting}
+./05_simd_auto 2000000
+./05_simd_sem 2000000
+./05_simd_auto 8000000
+./05_simd_sem 8000000
+\end{lstlisting}
+\begin{center}\small
+\begin{tabular}{@{}rccc@{}}\toprule
+\textbf{N} & \textbf{Filtro auto (s)} & \textbf{Filtro sem (s)} & \textbf{Razão sem/auto}\\\midrule
+2.000.000 & & & \\
+8.000.000 & & & \\\bottomrule
+\end{tabular}
+\end{center}
+\tarefa{2. Investigue o compilador.} Gere o relatório de vetorização abaixo; registre as linhas que o compilador afirma ter vetorizado. Interprete o resultado sem afirmar que uma frase do compilador garante um speedup específico. \hfill\textbf{[4]}
+\begin{lstlisting}
+gcc -O3 -ftree-vectorize -fopt-info-vec-optimized \
+    -c 05_simd.c -o /tmp/p3_simd.o
+\end{lstlisting}
+\tarefa{3. Faça o teste da dependência.} Por que o filtro independente é naturalmente favorável a SIMD, enquanto a soma prefixada não é vetorizada diretamente da mesma forma? Uma CPU com AVX2 de 256 bits, usando \texttt{float} de 32 bits, \emph{garante} aceleração de 8 vezes? Proponha dois motivos para o resultado medido diferir dessa expectativa. \hfill\textbf{[5]}
+\evid{tabela com dois tamanhos, comando de compilação, saída do relatório e análise das dependências.}
+
+\mission{5}{Muitos núcleos ou uma H100?}{20}
+\textbf{Cena.} A Central Aurora precisa decidir se compra uma CPU com mais núcleos ou utiliza uma GPU. Antes, devemos medir a escalabilidade local e depois examinar dados históricos de um nó real do Santos Dumont II.
+\tarefa{1. Desafio OpenMP — escala forte.} O programa \texttt{06\_openmp.c} aproxima $\pi$ por integração numérica. Fixe $N=20.000.000$ e rode com 1, 2 e 4 threads (se disponível): \hfill\textbf{[7]}
+\begin{lstlisting}
+./06_openmp 20000000 1
+./06_openmp 20000000 2
+./06_openmp 20000000 4
+\end{lstlisting}
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}\toprule
+\textbf{Threads} & \textbf{Tempo (s)} & \textbf{Speedup relativo a 1 thread}\\\midrule
+1 & & 1,00\\
+2 & & \\
+4 & & \\\bottomrule
+\end{tabular}
+\end{center}
+\tarefa{2. Amdahl versus Gustafson.} Proponha uma fração sequencial \emph{hipotética} de 10\%, calcule o speedup idealizado com 4 processadores pela Lei de Amdahl e compare com seus dados. Se, em vez de manter $N$ fixo, a central aumentar o tamanho do mapa climático ao adquirir núcleos, como essa decisão muda a pergunta investigada (ideia de Gustafson)? \hfill\textbf{[5]}
+\tarefa{3. O julgamento da H100.} Execute a análise fornecida (não exige GPU): \hfill\textbf{[5]}
+\begin{lstlisting}
+python3 08_analise_sdii.py
+\end{lstlisting}
+Use as medições dos jobs \textbf{829508} e \textbf{829730} para comparar OpenMP 96 threads com CUDA incluindo as cópias, para $N=256$ e $N=1024$. Em seguida, explique por que \textbf{16$\times$16 e 32$\times$8} lançam a mesma quantidade de threads, mas apresentam tempos distintos. Sua hipótese deve mencionar warps e acesso à memória, sem afirmar uma causa não medida.
+\tarefa{4. Avalie a qualidade da evidência.} Os dados OpenMP foram obtidos com cinco repetições, o CUDA original com uma e o ensaio de blocos com trinta. Por que essa diferença limita conclusões estatísticas? \hfill\textbf{[3]}
+\evid{tabela OpenMP, cálculos de speedup, comparação CPU/GPU e uma ressalva metodológica.}
+
+\mission{6}{Quatro ilhas de dados}{15}
+\textbf{Cena final.} Agora há quatro computadores independentes, cada um com memória própria. O gerente quer processar quatro partes da previsão climática e combinar resultados. Um colega tenta usar apenas \texttt{\#pragma omp parallel for} em uma máquina e diz que isso resolve a comunicação pela rede.
+\tarefa{1. Envie mensagens.} Primeiro simule processos independentes \emph{no próprio computador}, trocando resultados parciais via fila. Execute: \hfill\textbf{[6]}
+\begin{lstlisting}
+python3 07_mensagens.py 500000 1
+python3 07_mensagens.py 500000 2
+python3 07_mensagens.py 500000 4
+\end{lstlisting}
+Registre a divisão dos intervalos, a soma resultante e os tempos. O resultado final continua correto? Por que quatro processos podem até demorar \emph{mais} que um, apesar de dividirem o trabalho?
+\tarefa{2. Transfira a ideia ao cluster.} Esboce (texto ou diagrama) como implementar a mesma solução em quatro nós \textbf{usando MPI} (processo, memória local, comunicação/redução), distinguindo o exemplo local com fila da execução realmente distribuída. O código \texttt{07\_mpi\_reducao.c} é um \textbf{desafio opcional} para quem tiver MPI instalado, mas executar MPI não é requisito para a nota. \hfill\textbf{[4]}
+\tarefa{3. Escolha arquiteturas, não slogans.} Classifique o processamento vetorial/warp, o OpenMP multicore e os múltiplos nós do cenário segundo a \textbf{taxonomia de Flynn}, indicando o que a classificação simplifica. Em um parecer de 8–12 linhas, recomende uma plataforma para (i) muitos trabalhos independentes, (ii) um grande produto de matrizes e (iii) dados já divididos entre servidores. Apoie as decisões em \textbf{duas evidências dos seus experimentos} e reconheça ao menos uma limitação. \hfill\textbf{[5]}
+\begin{caixa}\textbf{Extensão opcional MPI:} \texttt{make mpi} e, se o comando \texttt{mpirun} existir, \texttt{mpirun -np 4 ./07\_mpi\_reducao 500000}. A versão Python usa \textbf{multiprocessing local}; não simula latência real de rede nem memória de um cluster.\end{caixa}
+\evid{três execuções locais, explicação da comunicação, um diagrama da proposta MPI e o parecer final fundamentado.}
+
+\clearpage
+{\color{ufci}\LARGE\bfseries Como entregar seu dossiê da Operação Aurora}\par
+\begin{caixa}
+\textbf{Formato:} um \textbf{único PDF individual}, com nome, turma, curso, especificações do computador e respostas numeradas por missão. O modelo editável \texttt{modelo/Modelo\_Relatorio.md} é opcional.\par
+\textbf{Evidência mínima:} informe os comandos executados e inclua tabelas com tempos ou contagens observadas. Pode copiar trechos da saída textual (mais legíveis que dezenas de capturas de tela). Anote o que mudou entre as execuções.\par
+\textbf{Cada missão deve conter:} (a) hipótese formulada antes do teste; (b) resultados registrados; (c) explicação do comportamento; (d) pelo menos uma limitação da comparação ou proposta de experimento adicional.\par
+\textbf{Honestidade experimental:} resultados variam por hardware, compilador, frequência, temperatura, processos em segundo plano, caches e afinidade. Nenhum tempo específico é resposta obrigatória; a avaliação considera a coerência das análises, não a máquina mais rápida.\par
+\textbf{Autoria:} realização e entrega \textbf{individuais}. Identifique fontes e ferramentas consultadas. Não apresente resultados alheios como medições próprias nem entregue material coletivo.
+\end{caixa}
+\vspace{3mm}
+{\color{ufci}\large\bfseries Mapa dos códigos fornecidos}\par
+\small
+\begin{tabularx}{\linewidth}{@{}>{\ttfamily}p{40mm}X@{}}\toprule
+\textbf{Arquivo} & \textbf{Investigação}\\\midrule
+01\_pipeline.py & hazards, forwarding, reordenação e desvio (modelo didático)\\
+02\_ilp.c & cadeia única versus quatro cadeias independentes\\
+03\_localidade.c & percurso em memória row-major e cache\\
+04\_false\_sharing.c & compartilhamento de linhas de cache sem data race\\
+05\_simd.c & filtro vetorizável e soma prefixada; auto/sem vetorização\\
+06\_openmp.c & cálculo de $\pi$ com redução e escala forte\\
+07\_mensagens.py & processos locais, partição de dados e mensagens\\
+07\_mpi\_reducao.c & extensão MPI opcional para redução distribuída\\
+08\_analise\_sdii.py & análise reproduzível de CSV reais do SD-II\\\bottomrule
+\end{tabularx}
+\normalsize
+\vspace{3mm}
+{\color{ufci}\large\bfseries Referências para consulta}\par
+\begin{itemize}
+\item Stallings, \emph{Computer Organization and Architecture}, 8ª ed., cap. 17 (processamento paralelo) e cap. 18 (multicore).
+\item Hennessy e Patterson, \emph{Computer Architecture: A Quantitative Approach}, 6ª ed., caps. 4 e 5 (SIMD, GPU, multiprocessadores e TLP).
+\item Materiais de RISC, pipeline/hazards e processamento paralelo compartilhados na disciplina; documentação de GCC, OpenMP e MPI conforme a necessidade.
+\item Dados experimentais: jobs 829508 (OpenMP/CUDA) e 829730 (geometria de blocos) do Santos Dumont II, reproduzidos em \texttt{dados/}.
+\end{itemize}
+\begin{alert}\textbf{Regra final do laboratório:} o trabalho não termina quando o programa roda. Ele termina quando você consegue explicar \emph{por que} obteve determinado resultado, o que não conseguiu concluir e qual teste faria depois.\end{alert}
+\end{document}

@@ -1,0 +1,15 @@
+atividade.aux
+atividade.log
+atividade.out
+atividade.fls
+atividade.fdb_latexmk
+atividade.synctex.gz
+codigo/02_ilp
+codigo/03_localidade
+codigo/04_false_sharing
+codigo/05_simd_auto
+codigo/05_simd_sem
+codigo/06_openmp
+codigo/07_mpi_reducao
+codigo/primeira_execucao.txt
+codigo/__pycache__/
